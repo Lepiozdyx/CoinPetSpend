@@ -1,24 +1,24 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var manager = StateService()
+    @StateObject private var service = StateService()
         
     var body: some View {
         Group {
-            switch manager.appState {
+            switch service.appState {
             case .request:
                 Start()
                 
             case .support:
-                if let url = manager.networkManager.petURL {
+                if let url = service.networkManager.petURL {
                     WKWebViewManager(
                         url: url,
-                        webManager: manager.networkManager
+                        webManager: service.networkManager
                     )
                 } else {
                     WKWebViewManager(
                         url: NetworkService.initURL,
-                        webManager: manager.networkManager
+                        webManager: service.networkManager
                     )
                 }
                 
@@ -27,7 +27,7 @@ struct ContentView: View {
             }
         }
         .onAppear {
-            manager.stateRequest()
+            service.stateRequest()
         }
     }
 }
